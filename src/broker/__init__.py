@@ -1,0 +1,1 @@
+"""Partitioned event broker."""

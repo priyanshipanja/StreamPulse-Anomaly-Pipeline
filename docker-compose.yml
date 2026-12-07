@@ -1,0 +1,17 @@
+services:
+  streampulse:
+    build: .
+    container_name: streampulse-anomaly-pipeline
+    ports:
+      - "8095:8095"
+      - "8096:8096"
+    environment:
+      - STREAMPULSE_HOST=0.0.0.0
+      - STREAMPULSE_HTTP_PORT=8095
+      - STREAMPULSE_WS_PORT=8096
+      - STREAMPULSE_RATE_HZ=3.0
+    volumes:
+      - streampulse_data:/app/data
+
+volumes:
+  streampulse_data:
