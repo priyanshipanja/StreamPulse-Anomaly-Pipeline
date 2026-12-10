@@ -3,116 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StreamPulse – Real-Time Streaming Analytics & Anomaly Detection</title>
+  <title>StreamPulse — Streaming Telemetry &amp; Anomaly Monitor</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="layout">
-    <header class="topbar">
+  <div class="page">
+    <!-- Top Masthead -->
+    <header class="masthead">
       <div class="brand">
-        <div class="logo-dot"></div>
+        <div class="brand-mark">SP</div>
         <div>
-          <h1>StreamPulse <span>Analytics</span></h1>
-          <p>Partitioned Stream Bus · Sliding Windows · Welford Z-Score + IsolationForest</p>
+          <h1>StreamPulse</h1>
+          <p class="brand-sub">Streaming Telemetry, 30s Window Rollups &amp; Anomaly Monitor</p>
         </div>
       </div>
-      <div class="top-controls">
-        <span id="stream-badge" class="pill pill-live">STREAM: CONNECTING...</span>
-        <button id="btn-retrain" class="btn-outline">Retrain IsolationForest</button>
+      <div class="masthead-actions">
+        <span id="stream-badge" class="status-tag">Connecting stream...</span>
+        <button id="btn-retrain" class="btn-secondary">Retrain Baseline</button>
       </div>
     </header>
 
-    <!-- KPI Strip -->
-    <section class="kpi-row">
-      <div class="kpi-card">
-        <span class="kpi-label">EVENTS PROCESSED</span>
-        <strong id="kpi-events" class="kpi-val">0</strong>
-        <span class="kpi-sub" id="kpi-dedup">0 duplicates · 0 DLQ</span>
+    <!-- Summary Strip -->
+    <section class="metrics-strip">
+      <div class="metric-tile">
+        <span class="tile-label">Events Processed</span>
+        <strong id="kpi-events" class="tile-value">0</strong>
+        <span class="tile-note" id="kpi-dedup">0 duplicates · 0 DLQ</span>
       </div>
-      <div class="kpi-card">
-        <span class="kpi-label">ANOMALIES DETECTED</span>
-        <strong id="kpi-anomalies" class="kpi-val text-red">0</strong>
-        <span class="kpi-sub" id="kpi-unack">0 unacknowledged</span>
+      <div class="metric-tile tile-sand">
+        <span class="tile-label">Anomalies Flagged</span>
+        <strong id="kpi-anomalies" class="tile-value">0</strong>
+        <span class="tile-note" id="kpi-unack">0 unacknowledged</span>
       </div>
-      <div class="kpi-card">
-        <span class="kpi-label">BROKER PARTITIONS</span>
-        <strong id="kpi-partitions" class="kpi-val text-cyan">3</strong>
-        <span class="kpi-sub" id="kpi-broker">0 published</span>
+      <div class="metric-tile">
+        <span class="tile-label">Broker Partitions</span>
+        <strong id="kpi-partitions" class="tile-value">3</strong>
+        <span class="tile-note" id="kpi-broker">0 published</span>
       </div>
-      <div class="kpi-card">
-        <span class="kpi-label">ML BASELINE STATUS</span>
-        <strong id="kpi-ml" class="kpi-val text-green">READY</strong>
-        <span class="kpi-sub" id="kpi-ml-sub">IsolationForest fitted</span>
+      <div class="metric-tile tile-olive">
+        <span class="tile-label">ML Baseline</span>
+        <strong id="kpi-ml" class="tile-value">READY</strong>
+        <span class="tile-note" id="kpi-ml-sub">IsolationForest fitted</span>
       </div>
     </section>
 
-    <!-- Fault / Attack Injection Console -->
-    <section class="card inject-bar">
-      <div class="inject-info">
-        <h3>Live Anomaly Injection Console</h3>
-        <p>Inject realistic production faults into the stream and watch the sliding window &amp; ML detector react live.</p>
+    <!-- Fault Simulation Toolbar -->
+    <section class="panel toolbar-panel">
+      <div class="toolbar-copy">
+        <h2>Fault Simulation</h2>
+        <p>Select a service and trigger a synthetic anomaly burst to inspect window rollups and model scoring.</p>
       </div>
-      <div class="inject-controls">
+      <div class="toolbar-controls">
+        <label class="sr-only" for="inject-service">Target service</label>
         <select id="inject-service">
           <option value="payments-gateway">payments-gateway</option>
           <option value="checkout-engine">checkout-engine</option>
           <option value="auth-edge">auth-edge</option>
         </select>
-        <button class="btn-inject warn" data-type="latency_spike">Latency Spike</button>
-        <button class="btn-inject danger" data-type="fraud_burst">Fraud Burst ($)</button>
-        <button class="btn-inject danger" data-type="error_storm">Error Storm (5xx)</button>
-        <button class="btn-inject purple" data-type="ddos_surge">DDoS RPS Surge</button>
+        <button class="btn-fault btn-sand" data-type="latency_spike">Latency Spike</button>
+        <button class="btn-fault btn-umber" data-type="fraud_burst">Fraud Burst</button>
+        <button class="btn-fault btn-umber" data-type="error_storm">Error Storm</button>
+        <button class="btn-fault btn-olive" data-type="ddos_surge">Traffic Surge</button>
       </div>
     </section>
 
-    <!-- Live Canvas Charts -->
-    <section class="charts-grid">
-      <div class="card">
-        <div class="card-head">
-          <h3>Real-Time Latency Stream (ms) &amp; Anomaly Markers</h3>
-          <span id="latest-latency" class="mono-tag">-- ms</span>
+    <!-- Charts -->
+    <section class="charts-row">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Response Latency (ms)</h2>
+          <span id="latest-latency" class="readout">-- ms</span>
         </div>
         <canvas id="latencyCanvas" width="640" height="220"></canvas>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>Throughput (RPS) &amp; Error Rate (%)</h3>
-          <span id="latest-rps" class="mono-tag">-- rps</span>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Request Throughput (RPS)</h2>
+          <span id="latest-rps" class="readout">-- rps</span>
         </div>
         <canvas id="rpsCanvas" width="640" height="220"></canvas>
-      </div>
+      </article>
     </section>
 
-    <!-- Sliding Window Rollups & Anomaly Feed -->
-    <section class="bottom-grid">
-      <div class="card">
-        <div class="card-head">
-          <h3>30s Sliding Window Aggregations</h3>
-          <span class="muted">Live per-service rollups</span>
+    <!-- Tables & Alerts -->
+    <section class="details-row">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>30-Second Window Rollups</h2>
+          <span class="panel-note">Per-service aggregates</span>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>SERVICE</th>
-              <th>COUNT</th>
-              <th>AVG LAT</th>
-              <th>P95 LAT</th>
-              <th>AVG RPS</th>
-              <th>ERR %</th>
-              <th>CPU %</th>
-            </tr>
-          </thead>
-          <tbody id="windows-tbody"></tbody>
-        </table>
-      </div>
+        <div class="table-scroll">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Count</th>
+                <th>Avg Lat</th>
+                <th>P95 Lat</th>
+                <th>Avg RPS</th>
+                <th>Error %</th>
+                <th>CPU %</th>
+              </tr>
+            </thead>
+            <tbody id="windows-tbody"></tbody>
+          </table>
+        </div>
+      </article>
 
-      <div class="card">
-        <div class="card-head">
-          <h3>Real-Time Anomaly Alerts</h3>
-          <span class="muted">Z-Score + IsolationForest</span>
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Anomaly Feed</h2>
+          <span class="panel-note">Z-Score &amp; IsolationForest</span>
         </div>
-        <div id="alerts-feed" class="alerts-feed"></div>
-      </div>
+        <div id="alerts-feed" class="alerts-list"></div>
+      </article>
     </section>
   </div>
 

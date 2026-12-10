@@ -41,7 +41,7 @@
     tbody.innerHTML = "";
     rollups.forEach((w) => {
       const tr = document.createElement("tr");
-      const errColor = w.avg_error_rate > 0.05 ? "color:#ef4444" : "color:#10b981";
+      const errColor = w.avg_error_rate > 0.05 ? "color:#9E3B24;font-weight:700" : "color:#6C6E36";
       tr.innerHTML = `
         <td><strong>${escapeHtml(w.service)}</strong></td>
         <td>${w.event_count}</td>
@@ -85,13 +85,13 @@
     });
   }
 
-  function drawLineChart(ctx, canvas, series, color, labelFormatter) {
+  function drawLineChart(ctx, canvas, series, color, fillColor, labelFormatter) {
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Grid
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+    // Subtle warm grid
+    ctx.strokeStyle = "rgba(103, 86, 71, 0.14)";
     ctx.lineWidth = 1;
     for (let i = 1; i < 4; i++) {
       const y = (h / 4) * i;
@@ -105,6 +105,22 @@
     const maxVal = Math.max(10, ...series.map((p) => p.val)) * 1.15;
     const stepX = (w - 24) / (MAX_POINTS - 1);
 
+    // Soft area fill under line
+    ctx.fillStyle = fillColor;
+    ctx.beginPath();
+    series.forEach((pt, idx) => {
+      const x = 12 + idx * stepX;
+      const y = h - 16 - (pt.val / maxVal) * (h - 32);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    const lastX = 12 + (series.length - 1) * stepX;
+    ctx.lineTo(lastX, h - 16);
+    ctx.lineTo(12, h - 16);
+    ctx.closePath();
+    ctx.fill();
+
+    // Primary stroke
     ctx.strokeStyle = color;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
@@ -116,20 +132,23 @@
     });
     ctx.stroke();
 
-    // Draw glowing anomaly circles
+    // Anomaly points in warm rust
     series.forEach((pt, idx) => {
       if (pt.anomaly) {
         const x = 12 + idx * stepX;
         const y = h - 16 - (pt.val / maxVal) * (h - 32);
-        ctx.fillStyle = "#ef4444";
+        ctx.fillStyle = "#9E3B24";
         ctx.beginPath();
         ctx.arc(x, y, 5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = "#FAF7F1";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
     });
 
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "11px monospace";
+    ctx.fillStyle = "#675647";
+    ctx.font = "600 11px monospace";
     ctx.fillText(`Peak: ${labelFormatter(maxVal / 1.15)}`, 10, 16);
   }
 
@@ -144,8 +163,22 @@
     document.getElementById("latest-rps").textContent =
       `${evt.requests_per_sec} rps · err ${(evt.error_rate * 100).toFixed(1)}%`;
 
-    drawLineChart(latCtx, latCanvas, latHistory, "#22d3ee", (v) => `${v.toFixed(0)} ms`);
-    drawLineChart(rpsCtx, rpsCanvas, rpsHistory, "#10b981", (v) => `${v.toFixed(0)} rps`);
+    drawLineChart(
+      latCtx,
+      latCanvas,
+      latHistory,
+      "#675647",
+      "rgba(227, 189, 144, 0.28)",
+      (v) => `${v.toFixed(0)} ms`
+    );
+    drawLineChart(
+      rpsCtx,
+      rpsCanvas,
+      rpsHistory,
+      "#6C6E36",
+      "rgba(223, 211, 181, 0.35)",
+      (v) => `${v.toFixed(0)} rps`
+    );
   }
 
   function connectStream() {
