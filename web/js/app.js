@@ -182,10 +182,10 @@
   }
 
   function connectStream() {
-    const badge = document.getElementById("stream-badge");
+    const statusText = document.getElementById("stream-text");
     const source = new EventSource("/api/stream");
     source.onopen = () => {
-      badge.textContent = "STREAM: LIVE (SSE)";
+      statusText.textContent = "Live · SSE";
     };
     source.onmessage = (e) => {
       const msg = JSON.parse(e.data);
@@ -194,7 +194,7 @@
       }
     };
     source.onerror = () => {
-      badge.textContent = "STREAM: RECONNECTING...";
+      statusText.textContent = "Reconnecting...";
     };
   }
 

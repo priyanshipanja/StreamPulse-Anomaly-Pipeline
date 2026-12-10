@@ -74,6 +74,8 @@ def make_http_handler(runner: StreamingPipelineRunner, web_dir: str = WEB_DIR):
                 ctype = "text/css; charset=utf-8"
             elif file_path.endswith(".js"):
                 ctype = "application/javascript; charset=utf-8"
+            elif file_path.endswith(".svg"):
+                ctype = "image/svg+xml"
 
             with open(file_path, "rb") as fh:
                 content = fh.read()

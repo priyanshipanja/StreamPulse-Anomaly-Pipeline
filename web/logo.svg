@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Rounded umber crest -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#675647" />
+  <rect x="6" y="6" width="52" height="52" rx="10" stroke="#E3BD90" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Subtle horizontal baseline stream curves -->
+  <path d="M12 42 C20 42, 24 37, 32 37 C40 37, 44 42, 52 42" stroke="#DFD3B5" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+  <!-- Main telemetry pulse waveform -->
+  <path d="M11 33 L21 33 L25.5 23 L31.5 41 L37.5 18 L43 33 L53 33" stroke="#E3BD90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Olive beacon node at peak -->
+  <circle cx="37.5" cy="18" r="4.2" fill="#6C6E36" stroke="#FAF7F1" stroke-width="2" />
+</svg>

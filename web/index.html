@@ -4,22 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StreamPulse — Streaming Telemetry &amp; Anomaly Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
     <!-- Top Masthead -->
     <header class="masthead">
-      <div class="brand">
-        <div class="brand-mark">SP</div>
-        <div>
-          <h1>StreamPulse</h1>
-          <p class="brand-sub">Streaming Telemetry, 30s Window Rollups &amp; Anomaly Monitor</p>
-        </div>
+      <div class="masthead-bar" aria-hidden="true">
+        <span class="bar-umber"></span>
+        <span class="bar-sand"></span>
+        <span class="bar-olive"></span>
       </div>
-      <div class="masthead-actions">
-        <span id="stream-badge" class="status-tag">Connecting stream...</span>
-        <button id="btn-retrain" class="btn-secondary">Retrain Baseline</button>
+      <div class="masthead-inner">
+        <div class="brand">
+          <div class="brand-emblem">
+            <img src="logo.svg" alt="StreamPulse Logo" width="52" height="52">
+          </div>
+          <div class="brand-copy">
+            <span class="brand-eyebrow">Real-Time Observability</span>
+            <h1>Stream<em>Pulse</em></h1>
+            <p class="brand-sub">Streaming Telemetry, 30s Window Rollups &amp; Anomaly Monitor</p>
+          </div>
+        </div>
+        <div class="masthead-actions">
+          <span id="stream-badge" class="status-tag">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="stream-text">Connecting stream...</span>
+          </span>
+          <button id="btn-retrain" class="btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Retrain Baseline
+          </button>
+        </div>
       </div>
     </header>
 
